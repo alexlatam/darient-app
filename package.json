@@ -1,0 +1,24 @@
+{
+  "name": "darient-app",
+  "version": "1.0.0",
+  "description": "This project has two projects: - backend: Laravel - frontend: React",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexlatam/darient-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/alexlatam/darient-app/issues"
+  },
+  "homepage": "https://github.com/alexlatam/darient-app#readme",
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}

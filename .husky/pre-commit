@@ -1,0 +1,37 @@
+#!/bin/bash
+
+#Custom colors
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+NC='\033[0m' # No color
+
+echo "${GREEN}Executing pre-commit hook...${NC}"
+
+echo "${GREEN}BACKEND...${NC}"
+
+cd backend
+
+# Apply code style to the Laravel project
+echo "${GREEN}[FORMATING FOR PHP FILES]${NC}"
+./vendor/bin/pint tests/ routes/ src/ app/
+
+# Execute the commands required for the Laravel project
+echo "${GREEN}[CLEANING CACHE PROJECT]${NC}"
+./vendor/bin/sail artisan optimize:clear
+
+echo "${GREEN}[RUNNING UNIT TESTS]${NC}"
+./vendor/bin/sail artisan test --testsuite Unit
+
+# If any command fails, stop the commit
+if [ $? -ne 0 ]; then
+    echo "${RED}Error: Unable to commit due to previous errors.${NC}"
+    exit 1
+fi
+
+echo "${GREEN}[UNIT TESTS PASSED SUCCESSFULLY]${NC}"
+
+# Add files modified by the pint formatting command
+git add tests/ routes/ src/ app/
+
+echo "${GREEN}Pre-commit hook successfully completed 🚀${NC}"
+exit 0
