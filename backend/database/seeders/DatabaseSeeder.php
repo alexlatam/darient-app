@@ -2,23 +2,27 @@
 
 namespace Database\Seeders;
 
+use App\Models\Task;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Ramsey\Uuid\Uuid;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::factory(15)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'lastname' => 'Lastname Test User',
-            'email' => 'test@example.com',
-        ]);
+        $users = User::all();
+
+        foreach ($users as $user) {
+            Task::create([
+                'id' => Uuid::uuid4()->toString(),
+                'title' => fake()->title(),
+                'content' => fake()->text(500),
+                'user_id' => $user->id,
+            ]);
+        }
     }
 }

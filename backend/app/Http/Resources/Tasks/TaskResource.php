@@ -14,7 +14,7 @@ final class TaskResource extends JsonResource
             'id' => $this->resource['id'],
             'title' => $this->resource['title'],
             'content' => $this->resource['content'],
-            'status' => $this->resource['status'],
+            'is_completed' => $this->resource['is_completed'],
             'user' => UserResource::make($this->resource['user']),
         ];
     }

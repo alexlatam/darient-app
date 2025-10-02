@@ -46,7 +46,7 @@ class EloquentTaskRepository implements TaskRepository
             [
                 'title' => $task->title(),
                 'content' => $task->content(),
-                'status' => $task->status(),
+                'is_completed' => $task->isCompleted(),
                 'user_id' => $task->userId(),
             ]
         );
@@ -73,7 +73,7 @@ class EloquentTaskRepository implements TaskRepository
             $userEntity,
             $task->title,
             $task->content,
-            $task->status
+            $task->is_completed
         );
     }
 }

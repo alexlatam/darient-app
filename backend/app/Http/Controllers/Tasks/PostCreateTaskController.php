@@ -24,7 +24,7 @@ final class PostCreateTaskController extends Controller
                 useremail: auth()->user()->email,
                 title: $request->input('title'),
                 content: $request->input('content'),
-                status: $request->input('status'),
+                isCompleted: $request->input('is_completed'),
             );
             $this->useCase->execute($dto);
 

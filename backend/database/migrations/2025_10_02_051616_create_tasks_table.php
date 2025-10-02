@@ -14,7 +14,7 @@ return new class extends Migration
 
             $table->string('title');
             $table->text('content')->nullable();
-            $table->integer('status')->default(0);
+            $table->boolean('is_completed')->default(false);
 
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
 

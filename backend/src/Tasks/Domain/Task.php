@@ -4,7 +4,6 @@ namespace Core\Tasks\Domain;
 
 use Core\Shared\Domain\Entities\User;
 use Core\Tasks\Domain\ValueObject\Content;
-use Core\Tasks\Domain\ValueObject\Status;
 use Core\Tasks\Domain\ValueObject\Title;
 use Core\Tasks\Domain\ValueObject\Uuid;
 
@@ -15,7 +14,7 @@ class Task
         private readonly User $user,
         private Title $title,
         private Content $content,
-        private Status $status,
+        private int $isCompleted,
     ) {}
 
     public static function create(
@@ -23,16 +22,16 @@ class Task
         User $user,
         string $title,
         string $content,
-        ?int $status
+        ?int $isCompleted
     ): self {
-        $status = $status ?? Status::PENDING;
+        $isCompleted = $isCompleted ?? false;
 
         return new self(
             new Uuid($id),
             $user,
             new Title($title),
             new Content($content),
-            new Status($status)
+            $isCompleted
         );
     }
 
@@ -51,9 +50,9 @@ class Task
         return $this->content->value();
     }
 
-    public function status(): bool
+    public function isCompleted(): bool
     {
-        return $this->status->value();
+        return $this->isCompleted;
     }
 
     public function setTitle(string $title): void
@@ -68,26 +67,16 @@ class Task
 
     public function complete(): void
     {
-        $this->status = new Status(Status::COMPLETED);
+        $this->isCompleted = true;
     }
 
-    public function pending(): void
-    {
-        $this->status = new Status(Status::PENDING);
-    }
-
-    public function delete(): void
-    {
-        $this->status = new Status(Status::DELETED);
-    }
-
-    public function update(string $title, string $content, ?int $status): void
+    public function update(string $title, string $content, ?bool $isCompleted): void
     {
         $this->setTitle($title);
         $this->setContent($content);
 
-        if (! is_null($status)) {
-            $this->status = new Status($status);
+        if (! is_null($isCompleted)) {
+            $this->isCompleted = $isCompleted;
         }
     }
 
@@ -103,7 +92,7 @@ class Task
             'user' => $this->user->toArray(),
             'title' => $this->title(),
             'content' => $this->content(),
-            'status' => $this->status(),
+            'is_completed' => $this->isCompleted(),
         ];
     }
 }

@@ -12,6 +12,6 @@ readonly class TaskDto
         public string $useremail,
         public string $title,
         public string $content,
-        public ?int $status
+        public ?int $isCompleted
     ) {}
 }

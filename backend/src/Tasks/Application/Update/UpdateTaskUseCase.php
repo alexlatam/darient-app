@@ -27,7 +27,7 @@ final readonly class UpdateTaskUseCase
         $task->update(
             $dto->title,
             $dto->content,
-            $task->status()
+            $task->isCompleted()
         );
 
         $this->repository->save($task);

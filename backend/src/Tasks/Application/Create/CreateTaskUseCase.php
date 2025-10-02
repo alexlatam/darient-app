@@ -24,7 +24,7 @@ final readonly class CreateTaskUseCase
             $user,
             $dto->title,
             $dto->content,
-            $dto->status
+            $dto->isCompleted
         );
 
         $this->repository->save($task);
