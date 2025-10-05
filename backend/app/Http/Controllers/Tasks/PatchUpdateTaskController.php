@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Tasks;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Tasks\FindTaskRequest;
+use App\Http\Requests\Tasks\UpdateTaskRequest;
+use Core\Shared\Domain\Exceptions\BaseException;
 use Core\Tasks\Application\Update\UpdateTaskDto;
 use Core\Tasks\Application\Update\UpdateTaskUseCase;
-use Core\Tasks\Domain\TaskNotOwnerException;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -14,7 +14,7 @@ final class PatchUpdateTaskController extends Controller
 {
     public function __construct(private readonly UpdateTaskUseCase $useCase) {}
 
-    public function __invoke(FindTaskRequest $request, string $taskId): JsonResponse
+    public function __invoke(UpdateTaskRequest $request, string $taskId): JsonResponse
     {
         try {
             $dto = new UpdateTaskDto(
@@ -27,10 +27,10 @@ final class PatchUpdateTaskController extends Controller
             $this->useCase->execute($dto);
 
             return new JsonResponse(status: Response::HTTP_NO_CONTENT);
-        } catch (TaskNotOwnerException $e) {
-            return new JsonResponse(
+        } catch (BaseException $e) {
+            return response()->json(
                 ['error' => $e->getMessage()],
-                Response::HTTP_FORBIDDEN
+                $e->getStatusCode()
             );
         }
     }

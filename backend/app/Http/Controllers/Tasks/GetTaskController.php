@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Tasks;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Tasks\FindTaskRequest;
 use App\Http\Resources\Tasks\TaskResource;
+use Core\Shared\Domain\Exceptions\BaseException;
 use Core\Tasks\Application\Find\FindTaskUseCase;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,10 +22,11 @@ final class GetTaskController extends Controller
             return response()->json([
                 'data' => new TaskResource($task->toArray()),
             ], Response::HTTP_OK);
-        } catch (\InvalidArgumentException $e) {
-            return response()->json([
-                'error' => $e->getMessage(),
-            ], Response::HTTP_NOT_FOUND);
+        } catch (BaseException $e) {
+            return response()->json(
+                ['error' => $e->getMessage()],
+                $e->getStatusCode()
+            );
         }
     }
 }

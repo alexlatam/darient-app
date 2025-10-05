@@ -2,11 +2,12 @@
 
 namespace Core\Tasks\Application\Update;
 
+use Core\Shared\Domain\Exceptions\ResourceNotFound;
 use Core\Tasks\Application\Find\FindTaskUseCase;
 use Core\Tasks\Domain\TaskNotOwnerException;
 use Core\Tasks\Domain\TaskRepository;
 
-final readonly class UpdateTaskUseCase
+readonly class UpdateTaskUseCase
 {
     public function __construct(
         private TaskRepository $repository,
@@ -15,6 +16,7 @@ final readonly class UpdateTaskUseCase
 
     /**
      * @throws TaskNotOwnerException
+     * @throws ResourceNotFound
      */
     public function execute(UpdateTaskDto $dto): void
     {
@@ -26,8 +28,7 @@ final readonly class UpdateTaskUseCase
 
         $task->update(
             $dto->title,
-            $dto->content,
-            $task->isCompleted()
+            $dto->content
         );
 
         $this->repository->save($task);

@@ -1,12 +1,12 @@
 <?php
 
-namespace Core\Tasks\Application\Delete;
+namespace Core\Tasks\Application\Update;
 
 use Core\Tasks\Application\Find\FindTaskUseCase;
 use Core\Tasks\Domain\TaskNotOwnerException;
 use Core\Tasks\Domain\TaskRepository;
 
-final readonly class DeleteTaskUseCase
+readonly class DeleteTaskUseCase
 {
     public function __construct(
         private TaskRepository $repository,

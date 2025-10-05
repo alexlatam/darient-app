@@ -6,7 +6,7 @@ use Core\Shared\Domain\Entities\User;
 use Core\Tasks\Domain\Task;
 use Core\Tasks\Domain\TaskRepository;
 
-final readonly class CreateTaskUseCase
+readonly class CreateTaskUseCase
 {
     public function __construct(private TaskRepository $repository) {}
 

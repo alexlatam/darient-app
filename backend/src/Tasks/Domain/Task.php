@@ -70,13 +70,18 @@ class Task
         $this->isCompleted = true;
     }
 
-    public function update(string $title, string $content, ?bool $isCompleted): void
+    public function update(?string $title, ?string $content): void
     {
-        $this->setTitle($title);
-        $this->setContent($content);
+        if ($title === null && $content === null) {
+            return;
+        }
 
-        if (! is_null($isCompleted)) {
-            $this->isCompleted = $isCompleted;
+        if ($title !== null) {
+            $this->setTitle($title);
+        }
+
+        if ($content !== null) {
+            $this->setContent($content);
         }
     }
 
